@@ -29,7 +29,16 @@
   * { box-sizing: border-box; }
   body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text);
     font: 17px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-  main { flex: 1; display: flex; flex-direction: column; justify-content: center; width: 100%; max-width: 760px; margin: 0 auto; padding: 72px 16px 48px; }
+  main { display: flex; flex-direction: column; justify-content: center; width: 100%; max-width: 760px; min-height: min(82vh, 780px); margin: 0 auto; padding: 72px 16px 48px; }
+  .guides { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 44px 16px 56px; border-top: 1px solid var(--line); }
+  .guides h2 { margin: 0 0 32px; font-weight: 800; font-size: clamp(26px, 5vw, 36px); line-height: 1.1; letter-spacing: -0.03em; }
+  .groups { columns: 2; column-gap: 40px; }
+  .group { break-inside: avoid; margin: 0 0 30px; }
+  .group h3 { margin: 0 0 8px; font: 500 12px/1.4 "JetBrains Mono", ui-monospace, Consolas, monospace; letter-spacing: 0.1em; text-transform: uppercase; color: #8b9099; }
+  .group ul { list-style: none; margin: 0; padding: 0; }
+  .group a { display: block; padding: 5px 0; color: var(--text); font-size: 16px; line-height: 1.4; text-decoration: none; }
+  .group a:hover { color: var(--red); }
+  @media (max-width: 620px) { .groups { columns: 1; } .group a { padding: 8px 0; } }
   .mark { width: 64px; height: 64px; margin-bottom: 28px; }
   .eyebrow { font: 500 13px/1 "JetBrains Mono", ui-monospace, Consolas, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); margin: 0 0 18px; }
   h1 { margin: 0; font-weight: 800; font-size: clamp(44px, 9vw, 84px); line-height: 0.98; letter-spacing: -0.04em; }
@@ -59,10 +68,89 @@
     <a class="btn btn-line" href="/needle/">See how it works</a>
   </div>
 </main>
+<section class="guides" id="guides">
+  <h2>Guides</h2>
+  <div class="groups">
+<!-- guides: written by yt-channel-search/site/build.js -->
+    <div class="group">
+      <h3>Search</h3>
+      <ul>
+        <li><a href="/needle/sort-youtube-search-by-upload-date/">Sort search by upload date</a></li>
+        <li><a href="/needle/youtube-exact-upload-date/">Exact upload date and time</a></li>
+        <li><a href="/needle/youtube-search-filters/">Filter search by views and exact length</a></li>
+        <li><a href="/needle/exclude-channel-youtube-search/">Exclude a channel from search</a></li>
+      </ul>
+    </div>
+    <div class="group">
+      <h3>Watch Later</h3>
+      <ul>
+        <li><a href="/needle/search-watch-later/">Search your Watch Later</a></li>
+        <li><a href="/needle/youtube-watch-later-button/">The missing Watch Later button</a></li>
+        <li><a href="/needle/remove-watched-watch-later/">Remove watched videos from Watch Later</a></li>
+        <li><a href="/needle/youtube-watch-later-full/">Watch Later full</a></li>
+      </ul>
+    </div>
+    <div class="group">
+      <h3>Playlists</h3>
+      <ul>
+        <li><a href="/needle/add-multiple-videos-to-youtube-playlist/">Add many videos to a playlist</a></li>
+        <li><a href="/needle/search-youtube-playlist/">Search inside any playlist</a></li>
+        <li><a href="/needle/youtube-playlist-length/">How long is this playlist?</a></li>
+        <li><a href="/needle/sort-youtube-playlist-by-length/">Sort a playlist by length</a></li>
+        <li><a href="/needle/sort-youtube-playlist/">Sort any playlist</a></li>
+        <li><a href="/needle/reverse-youtube-playlist/">Play a playlist in reverse</a></li>
+        <li><a href="/needle/export-youtube-playlist/">Export a playlist to Excel or CSV</a></li>
+        <li><a href="/needle/youtube-playlist-to-notebooklm/">A playlist into Gemini Notebook</a></li>
+      </ul>
+    </div>
+    <div class="group">
+      <h3>Channels</h3>
+      <ul>
+        <li><a href="/needle/youtube-channel-to-notebooklm/">Send a channel to Gemini Notebook</a></li>
+        <li><a href="/needle/search-youtube-channel/">Search every video on a channel</a></li>
+        <li><a href="/needle/random-video-youtube-channel/">A random video from a channel</a></li>
+        <li><a href="/needle/find-longest-video-youtube-channel/">Find a channel's longest video</a></li>
+        <li><a href="/needle/youtube-channel-videos-by-date/">A channel's videos by year</a></li>
+        <li><a href="/needle/youtube-channel-first-video/">A channel's first video</a></li>
+        <li><a href="/needle/youtube-channel-unwatched-videos/">A channel's unwatched videos</a></li>
+      </ul>
+    </div>
+    <div class="group">
+      <h3>Subscriptions</h3>
+      <ul>
+        <li><a href="/needle/search-youtube-subscriptions/">Search your subscriptions</a></li>
+        <li><a href="/needle/youtube-subscriptions-most-relevant/">Turn off Most relevant in Subscriptions</a></li>
+        <li><a href="/needle/unsubscribe-multiple-youtube-channels/">Unsubscribe from many channels at once</a></li>
+        <li><a href="/needle/export-youtube-subscriptions/">Export your subscriptions</a></li>
+      </ul>
+    </div>
+    <div class="group">
+      <h3>History and likes</h3>
+      <ul>
+        <li><a href="/needle/search-watch-history/">Search your watch history</a></li>
+        <li><a href="/needle/find-youtube-video-you-watched/">Find a video you watched long ago</a></li>
+        <li><a href="/needle/export-youtube-watch-history/">Export your watch history</a></li>
+        <li><a href="/needle/search-liked-videos-youtube/">Search your liked videos</a></li>
+        <li><a href="/needle/youtube-liked-videos-oldest-first/">Liked videos, oldest first</a></li>
+      </ul>
+    </div>
+    <div class="group">
+      <h3>Home and feeds</h3>
+      <ul>
+        <li><a href="/needle/block-youtube-channel/">Mute or block a channel</a></li>
+        <li><a href="/needle/hide-watched-videos-youtube/">Hide videos you've watched</a></li>
+        <li><a href="/needle/hide-shorts-youtube/">Hide Shorts on YouTube</a></li>
+        <li><a href="/needle/sort-youtube-shorts/">Search and sort Shorts</a></li>
+        <li><a href="/needle/youtube-videos-per-row/">Videos per row</a></li>
+        <li><a href="/needle/hide-members-only-videos-youtube/">Hide members-only videos</a></li>
+      </ul>
+    </div>
+<!-- /guides -->
+  </div>
+</section>
 <footer>
-  <a href="/needle/#guides">Guides</a>
-  <a href="https://github.com/gottostartsomewhere/yt-channel-search/blob/main/PRIVACY.md">Privacy</a>
-  <a href="https://github.com/gottostartsomewhere/yt-channel-search">Source</a>
+  <a href="/needle/">Needle</a>
+  <a href="/needle/privacy/">Privacy</a>
   <span class="note">Not affiliated with YouTube or Google.</span>
 </footer>
 </body>
